@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Read message</title>
+    <link href="/css/default-ui.css" rel="stylesheet"/>
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="content">
+
+    <div class="default-form" th:unless="${message == null or message.isEmpty()}">
+        <h2>Read message</h2>
+        <label for="message" class="screenreader">Message</label>
+        <textarea id="message" name="message" class="message-view" rows="10" readonly th:text="${message}"
+                  aria-readonly="true"></textarea>
+    </div>
+
+    <div class="send-form">
+        <h2>Send Message</h2>
+        <p class="alert alert-success" th:unless="${response == null or response.isEmpty()}" th:text="${response}"></p>
+        <form method="post" th:action="@{/send}">
+            <textarea name="message"></textarea>
+            <input type="hidden" id="appUrl" name="appUrl">
+            <button type="submit" class="primary">Send</button>
+        </form>
+    </div>
+    <script>
+        document.getElementById('appUrl').value =
+            window.location.protocol + '//' + window.location.hostname + ':' + window.location.port;
+    </script>
+</div>
+
+</body>
+</html>

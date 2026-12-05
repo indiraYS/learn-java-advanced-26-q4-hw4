@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Locked users</title>
+    <link href="/css/default-ui.css" rel="stylesheet" />
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div class="content">
+    <h2>Locked users</h2>
+
+    <table class="table-striped" th:if="${not #lists.isEmpty(lockedUsers)}">
+        <thead>
+        <tr>
+            <th>Username</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="user : ${lockedUsers}">
+            <td th:text="${user.email}">user@example.com</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p th:if="${#lists.isEmpty(lockedUsers)}">No locked users.</p>
+</div>
+</body>
+</html>
