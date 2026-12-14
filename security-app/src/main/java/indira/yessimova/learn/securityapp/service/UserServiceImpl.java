@@ -4,6 +4,7 @@ import indira.yessimova.learn.securityapp.db.entity.User;
 import indira.yessimova.learn.securityapp.db.repo.UserRepository;
 import indira.yessimova.learn.securityapp.model.CreateUserDto;
 import jakarta.annotation.Nonnull;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -34,18 +35,10 @@ public class UserServiceImpl implements UserService {
     @Transactional
     public boolean loginFailed(@Nonnull String email) {
         var user = userRepository.findByEmail(email).orElseThrow(() -> new UsernameNotFoundException("User not found: " + email));
-
-        var failedAttempts = user.getAttempts() + 1;
-        var isBlocked = false;
-        if (failedAttempts >= 3) {
-            user.setBlockUntil(LocalDateTime.now().plusMinutes(5));
-            user.setAttempts(0);
-            isBlocked = true;
+        if (userRepository.incrementAttempts(user.getId(), user.getAttempts()) == 0) {
+            throw new OptimisticLockingFailureException("Optimistic Locking Failure");
         }
-        user.setAttempts(failedAttempts);
-        userRepository.save(user);
-
-        return isBlocked;
+        return user.getAttempts() == 2; // current failed attempts count before update
     }
 
     @Override
