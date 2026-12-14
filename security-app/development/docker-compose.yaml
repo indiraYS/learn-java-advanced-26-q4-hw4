@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: my-postgres17
+    environment:
+      POSTGRES_USER: my_custom_user
+      POSTGRES_PASSWORD: mysecretpassword
+      POSTGRES_DB: my_new_database
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d
+    restart: unless-stopped

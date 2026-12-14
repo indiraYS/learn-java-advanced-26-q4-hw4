@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<body>
+<header th:fragment="header" class="site-header">
+    <nav class="site-nav">
+        <a th:if="${hasViewInfo}" th:href="@{/info}">Info</a>
+        <a th:if="${hasViewAdmin}" th:href="@{/locklist}">Locked users</a>
+        <a th:if="${hasViewAdmin}" th:href="@{/admin}">Admin</a>
+    </nav>
+    <a class="logout-link" th:href="@{/logout}">Logout</a>
+</header>
+</body>
+</html>
